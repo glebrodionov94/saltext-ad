@@ -1,0 +1,37 @@
+resource	property	target	status	evidence
+ADGroup	GroupName	group_name	implemented	group.ps1: Get-ADGroup: ключ sAMAccountName с LDAP-экранированием
+ADGroup	CommonName	common_name	implemented	group.ps1: New-ADGroup задаёт CN сразу, Rename-ADObject меняет по GUID
+ADGroup	GroupScope	group_scope	implemented	group.ps1: Global при создании; Set-ADGroup через Universal между Global и DomainLocal
+ADGroup	Category	category	implemented	group.ps1: New/Set-ADGroup: Security по умолчанию, также Distribution
+ADGroup	Path	path	implemented	group.ps1: Родитель из DN; New-ADGroup -Path и Move-ADObject по GUID
+ADGroup	Ensure	ensure	implemented	group.ps1: test_group_metadata: создание и удаление по GUID
+ADGroup	Description	description	implemented	group.ps1: New/Set-ADGroup: description, пустая строка очищает
+ADGroup	DisplayName	display_name	implemented	group.ps1: New/Set-ADGroup: displayName через OtherAttributes, Replace или Clear
+ADGroup	Credential	credential	implemented	group.ps1: PSCredential из Pillar передаётся командлетам AD, не возвращается
+ADGroup	DomainController	domain_controller	implemented	group.ps1: Server для группы; для чужого DN разрешён только домен из Get-ADForest
+ADGroup	Members	members	implemented	group.ps1: Точный состав, включая очистку []; test_group_members
+ADGroup	MembersToInclude	members_to_include	implemented	group.ps1: Добавление только недостающих ссылок Set-ADGroup -Add по SID
+ADGroup	MembersToExclude	members_to_exclude	implemented	group.ps1: Исключение только имеющихся ссылок; test_qualified_local_alias_noop
+ADGroup	MembershipAttribute	membership_attribute	implemented	group.ps1: SAM, SID, GUID и DN; test_trust_sam_and_sid и test_multidomain_members
+ADGroup	ManagedBy	managed_by	implemented	group.ps1: New/Set-ADGroup: managedBy как DN, Clear для пустой строки
+ADGroup	Notes	notes	implemented	group.ps1: New/Set-ADGroup: info через OtherAttributes, Replace или Clear
+ADGroup	AdminDescription	admin_description	implemented	group.ps1: New/Set-ADGroup: adminDescription через OtherAttributes, Replace или Clear
+ADGroup	RestoreFromRecycleBin	restore_from_recycle_bin	implemented	group.ps1: Restore-ADObject по уникальному удалённому SAM с проверкой GUID вместо выбора по давности
+ADGroup	DistinguishedName	distinguished_name	implemented	group.ps1: Get-ADGroup: фактический DN только для чтения
+ADOrganizationalUnit	Name	name	implemented	organizational_unit.ps1: Get-ADOrganizationalUnit: экранированное имя в пределах родителя
+ADOrganizationalUnit	Path	path	implemented	organizational_unit.ps1: SearchBase и OneLevel, проверка возвращённого DN; New-ADOrganizationalUnit -Path
+ADOrganizationalUnit	Ensure	ensure	implemented	organizational_unit.ps1: test_ou_scoped_lifecycle: создание и нерекурсивное удаление
+ADOrganizationalUnit	Credential	credential	implemented	organizational_unit.ps1: PSCredential из Pillar передаётся командлетам OU и корзины
+ADOrganizationalUnit	DomainController	domain_controller	implemented	organizational_unit.ps1: Server для чтения, восстановления, изменения и удаления OU
+ADOrganizationalUnit	ProtectedFromAccidentalDeletion	protected_from_accidental_deletion	implemented	organizational_unit.ps1: По умолчанию true при создании, явное false для снятия перед удалением; test_ou_explicit_unlock_and_delete
+ADOrganizationalUnit	Description	description	implemented	organizational_unit.ps1: New/Set-ADOrganizationalUnit: описание или Clear, пропуск сохраняет значение
+ADOrganizationalUnit	RestoreFromRecycleBin	restore_from_recycle_bin	implemented	organizational_unit.ps1: Restore-ADObject по последним RDN и родителю; test_restore_unique_deleted_object
+ADOrganizationalUnit	DistinguishedName	distinguished_name	implemented	organizational_unit.ps1: Get-ADOrganizationalUnit: фактический DN только для чтения
+ADObjectEnabledState	Identity	identity	implemented	object_enabled_state.ps1: Get-ADComputer -Identity, изменение по возвращённому GUID
+ADObjectEnabledState	ObjectClass	object_class	implemented	object_enabled_state.ps1: Только Computer, ограничение схемы и Get-ADComputer
+ADObjectEnabledState	Enabled	enabled	implemented	object_enabled_state.ps1: Обязательный bool, Set-ADComputer только при отличии; test_computer_disable
+ADObjectEnabledState	DomainController	domain_controller	implemented	object_enabled_state.ps1: Server для обоих командлетов; test_computer_read_server_and_enabled
+ADObjectEnabledState	Credential	credential	implemented	object_enabled_state.ps1: PSCredential из Pillar для Get/Set-ADComputer, секрет не выдаётся
+ADServicePrincipalName	Ensure	ensure	implemented	service_principal_name.ps1: Set-ADObject: регистрация или снятие, для нескольких владельцев требуется явное согласие
+ADServicePrincipalName	ServicePrincipalName	service_principal_name	implemented	service_principal_name.ps1: Get-ADObject по экранированному полному SPN; test_spn_stale_readback
+ADServicePrincipalName	Account	account	implemented	service_principal_name.ps1: SAM обязателен для present; дубликаты через точку с запятой, перенос по согласию; test_spn_multiple_owners

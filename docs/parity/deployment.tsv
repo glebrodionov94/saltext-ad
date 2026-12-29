@@ -1,0 +1,52 @@
+resource	property	target	status	evidence
+ADDomain	DomainName	domain_name	implemented	локальный FQDN или дочерняя метка, test_domain_deploy
+ADDomain	Credential	credential	implemented	Install-ADDSDomain при наличии родителя, не нужен для Install-ADDSForest
+ADDomain	SafeModeAdministratorPassword	safe_mode_administrator_password	implemented	Install-ADDSForest/Domain: Secure из Pillar только при создании
+ADDomain	ParentDomainName	parent_domain_name	implemented	Install-ADDSDomain: ParentDomainName; Get-ADDomain.ParentDomain
+ADDomain	DomainNetBiosName	domain_net_bios_name	implemented	Install-ADDSForest/Domain: разные ключи NetBIOS, чтение из Get-ADDomain
+ADDomain	DnsDelegationCredential	dns_delegation_credential	implemented	Install-ADDS*: включает CreateDnsDelegation с PSCredential
+ADDomain	DomainType	domain_type	implemented	Install-ADDSDomain: ChildDomain по умолчанию или TreeDomain
+ADDomain	DatabasePath	database_path	implemented	Install-ADDS*: при создании; NTDS DSA Working Directory
+ADDomain	LogPath	log_path	implemented	Install-ADDS*: при создании; NTDS Database log files path
+ADDomain	SysvolPath	sysvol_path	implemented	Install-ADDS*: при создании; Netlogon без последнего sysvol
+ADDomain	ForestMode	forest_mode	implemented	Install-ADDSForest только новый лес; Get-ADForest.ForestMode
+ADDomain	DomainMode	domain_mode	implemented	Install-ADDS*: при создании, нормализация WinThreshold в test_domain_installed
+ADDomain	SuppressReboot	suppress_reboot	partial	test_reboot_signal: false явно запрашивает рестарт у Salt, иначе подавлен; только сигнал для внешней оркестрации, не выполнение перезагрузки
+ADDomain	DomainExist	domain_exist	implemented	только чтение, включая защиту до перезапуска в test_pending_domain_info
+ADDomain	DnsRoot	dns_root	implemented	Get-ADDomain localhost: проверка DNSRoot, при отсутствии null
+ADDomain	Forest	forest	implemented	Get-ADForest localhost: имя леса, при отсутствии null
+ADDomainController	DomainName	domain_name	implemented	Install-ADDSDomainController: проверяются локальный домен и DNSRoot
+ADDomainController	Credential	credential	implemented	Get-ADDomain и Install-ADDSDomainController с PSCredential из Pillar
+ADDomainController	SafemodeAdministratorPassword	safe_mode_administrator_password	implemented	Install-ADDSDomainController: Secure из Pillar без возврата
+ADDomainController	DatabasePath	database_path	implemented	Install-ADDSDomainController; NTDS DSA Working Directory
+ADDomainController	LogPath	log_path	implemented	Install-ADDSDomainController; NTDS Database log files path
+ADDomainController	SysvolPath	sysvol_path	implemented	Install-ADDSDomainController; Netlogon без последнего sysvol
+ADDomainController	SiteName	site_name	implemented	Get-ADReplicationSite и Move-ADDirectoryServer, test_dc_reconcile
+ADDomainController	InstallationMediaPath	installation_media_path	implemented	Install-ADDSDomainController: IFM только при установке, чтение null
+ADDomainController	IsGlobalCatalog	is_global_catalog	implemented	Install-ADDSDomainController: NoGlobalCatalog; Set-ADObject меняет бит NTDS
+ADDomainController	Ensure	ensure	implemented	test_deployment_observation: bool наличия DC, только чтение
+ADDomainController	ReadOnlyReplica	read_only_replica	implemented	Install-ADDSDomainController: RODC требует сайт, конверсия запрещена
+ADDomainController	DelegatedAdministratorAccountName	delegated_administrator_account_name	implemented	Install-ADDSDomainController и Set-ADComputer ManagedBy, локальный домен
+ADDomainController	AllowPasswordReplicationAccountName	allow_password_replication_account_name	implemented	Install-ADDSDomainController и точная сверка AllowedList по SAM с разрешением
+ADDomainController	DenyPasswordReplicationAccountName	deny_password_replication_account_name	implemented	Install-ADDSDomainController и точная сверка DeniedList по SAM с разрешением
+ADDomainController	FlexibleSingleMasterOperationRole	flexible_single_master_operation_role	implemented	test_dc_reconcile: перенос недостающих FSMO с согласия, без захвата
+ADDomainController	InstallDns	install_dns	implemented	Install-ADDSDomainController только при повышении, Get-Service DNS
+ADDomainController	UseExistingAccount	use_existing_account	implemented	test_staged_dc_requires_matching_account: проверка отключённого RODC и привязка
+ADReadOnlyDomainControllerAccount	DomainControllerAccountName	domain_controller_account_name	implemented	Get-ADDomainController по имени, Add-ADDSReadOnlyDomainControllerAccount
+ADReadOnlyDomainControllerAccount	DomainName	domain_name	implemented	Get-ADDomain проверяет DNSRoot, выбор PDCEmulator
+ADReadOnlyDomainControllerAccount	Credential	credential	implemented	Add-ADDSReadOnlyDomainControllerAccount и AD через PSCredential из Pillar
+ADReadOnlyDomainControllerAccount	SiteName	site_name	implemented	Get-ADReplicationSite перед созданием или Move-ADDirectoryServer
+ADReadOnlyDomainControllerAccount	IsGlobalCatalog	is_global_catalog	implemented	test_account_policy: NoGlobalCatalog при создании и замена бита NTDS
+ADReadOnlyDomainControllerAccount	Ensure	ensure	implemented	test_deployment_observation: bool наличия RODC, только чтение
+ADReadOnlyDomainControllerAccount	DelegatedAdministratorAccountName	delegated_administrator_account_name	implemented	Add-ADDSReadOnlyDomainControllerAccount и Set-ADComputer, test_qualified_delegate
+ADReadOnlyDomainControllerAccount	AllowPasswordReplicationAccountName	allow_password_replication_account_name	implemented	test_stage_empty_policy и test_account_policy: точная замена AllowedList с разрешением
+ADReadOnlyDomainControllerAccount	DenyPasswordReplicationAccountName	deny_password_replication_account_name	implemented	Get-ADDomainControllerPasswordReplicationPolicy и разница DeniedList с разрешением
+ADReadOnlyDomainControllerAccount	InstallDns	install_dns	implemented	test_stage_account: явный false передан при создании, после не управляется
+ADReadOnlyDomainControllerAccount	Enabled	enabled	implemented	Get-ADComputer.Enabled, отключённый объект существует (test_account_policy)
+WaitForADDomain	DomainName	domain_name	implemented	DirectoryContext для FindOne или Get-ADDomain с проверкой DNSRoot
+WaitForADDomain	SiteName	site_name	implemented	test_wait_find_one: фильтр и возврат сайта найденного DC
+WaitForADDomain	Credential	credential	implemented	DirectoryContext или Get-ADDomain с реквизитами из Pillar, иначе текущий пользователь
+WaitForADDomain	WaitTimeout	wait_timeout	implemented	test_wait_bounds: 300 с, 0–3300 с, время нативного чтения может превысить предел
+WaitForADDomain	RestartCount	restart_count	partial	test_restart_budget и test_restart_recovery: 0–10 запросов Salt, HKLM, сброс при успехе; только сигнал для внешней оркестрации, не выполнение перезагрузки
+WaitForADDomain	WaitForValidCredentials	wait_for_valid_credentials	implemented	test_wait_poll_and_fail_closed: повтор ошибки аутентификации только по явному флагу
+WaitForADDomain	IsAvailable	is_available	implemented	test_wait_find_one и test_wait_ad_discovery_no_domain: логический результат поиска

@@ -1,0 +1,46 @@
+resource	property	target	status	evidence
+ADDomainDefaultPasswordPolicy	DomainName	domain_name	implemented	test_domain: Identity у Get/Set-ADDefaultDomainPasswordPolicy
+ADDomainDefaultPasswordPolicy	ComplexityEnabled	complexity_enabled	implemented	Set-ADDefaultDomainPasswordPolicy: ComplexityEnabled, явный false учитывается
+ADDomainDefaultPasswordPolicy	LockoutDuration	lockout_duration	implemented	Set-ADDefaultDomainPasswordPolicy: LockoutDuration, минуты UInt32 с округлением как DSC, запись TimeSpan
+ADDomainDefaultPasswordPolicy	LockoutObservationWindow	lockout_observation_window	implemented	Set-ADDefaultDomainPasswordPolicy: LockoutObservationWindow, минуты UInt32 с округлением как DSC, запись TimeSpan
+ADDomainDefaultPasswordPolicy	LockoutThreshold	lockout_threshold	implemented	Set-ADDefaultDomainPasswordPolicy: LockoutThreshold, 0…65535, ноль не пропускается
+ADDomainDefaultPasswordPolicy	MinPasswordAge	min_password_age	implemented	Set-ADDefaultDomainPasswordPolicy: MinPasswordAge, минуты UInt32 с округлением как DSC, запись TimeSpan
+ADDomainDefaultPasswordPolicy	MaxPasswordAge	max_password_age	implemented	Set-ADDefaultDomainPasswordPolicy: MaxPasswordAge, минуты UInt32 с округлением как DSC, запись TimeSpan
+ADDomainDefaultPasswordPolicy	MinPasswordLength	min_password_length	implemented	Set-ADDefaultDomainPasswordPolicy: MinPasswordLength, 0…65535, ноль не пропускается
+ADDomainDefaultPasswordPolicy	PasswordHistoryCount	password_history_count	implemented	Set-ADDefaultDomainPasswordPolicy: PasswordHistoryCount, 0…65535, ноль не пропускается
+ADDomainDefaultPasswordPolicy	ReversibleEncryptionEnabled	reversible_encryption_enabled	implemented	Set-ADDefaultDomainPasswordPolicy: ReversibleEncryptionEnabled, явный false учитывается
+ADDomainDefaultPasswordPolicy	DomainController	domain_controller	implemented	Server во всех командах политики при явном выборе DC
+ADDomainDefaultPasswordPolicy	Credential	credential	implemented	PSCredential из Pillar через Credential; не включается в снимок
+ADFineGrainedPasswordPolicy	Name	name	implemented	Get-ADFineGrainedPasswordPolicy: точное имя, проверка уникальности, изменение по DN
+ADFineGrainedPasswordPolicy	Precedence	precedence	implemented	test_fine: обязательный при present приоритет 1…2147483647, New и Set
+ADFineGrainedPasswordPolicy	DisplayName	display_name	implemented	test_fine_clear_and_timespan: DisplayName через New/Set, пустая строка снимает атрибут
+ADFineGrainedPasswordPolicy	Description	description	implemented	test_fine_clear_and_timespan: Description через New/Set, очистка через Clear
+ADFineGrainedPasswordPolicy	Subjects	subjects	implemented	test_fine_subject_name_scope: точный набор Name через subject_format=name, по умолчанию sAMAccountName; [] удаляет все назначения
+ADFineGrainedPasswordPolicy	Ensure	ensure	partial	test_fine: New/Remove; защищённая PSO требует remove_protection вместо автоматического снятия
+ADFineGrainedPasswordPolicy	ComplexityEnabled	complexity_enabled	implemented	New/Set-ADFineGrainedPasswordPolicy: ComplexityEnabled, явный false учитывается
+ADFineGrainedPasswordPolicy	LockoutDuration	lockout_duration	implemented	test_dsc_timespan: duration_format=dsc, TimeSpan.Parse и границы DSC; по умолчанию инвариантный формат
+ADFineGrainedPasswordPolicy	LockoutObservationWindow	lockout_observation_window	implemented	test_dsc_timespan: duration_format=dsc, TimeSpan.Parse и границы DSC; по умолчанию инвариантный формат
+ADFineGrainedPasswordPolicy	LockoutThreshold	lockout_threshold	implemented	New/Set-ADFineGrainedPasswordPolicy: LockoutThreshold, 0…65535, ноль не пропускается
+ADFineGrainedPasswordPolicy	MinPasswordAge	min_password_age	implemented	test_dsc_timespan: duration_format=dsc, TimeSpan.Parse и границы DSC; по умолчанию инвариантный формат
+ADFineGrainedPasswordPolicy	MaxPasswordAge	max_password_age	implemented	test_dsc_timespan: duration_format=dsc, TimeSpan.Parse и границы DSC; по умолчанию инвариантный формат
+ADFineGrainedPasswordPolicy	MinPasswordLength	min_password_length	implemented	New/Set-ADFineGrainedPasswordPolicy: MinPasswordLength, 0…65535, ноль не пропускается
+ADFineGrainedPasswordPolicy	PasswordHistoryCount	password_history_count	implemented	New/Set-ADFineGrainedPasswordPolicy: PasswordHistoryCount, 0…65535, ноль не пропускается
+ADFineGrainedPasswordPolicy	ReversibleEncryptionEnabled	reversible_encryption_enabled	implemented	New/Set-ADFineGrainedPasswordPolicy: ReversibleEncryptionEnabled, явный false учитывается
+ADFineGrainedPasswordPolicy	ProtectedFromAccidentalDeletion	protected_from_accidental_deletion	partial	test_fine: New/Set; при absent снятие защиты только с remove_protection
+ADFineGrainedPasswordPolicy	DomainController	domain_controller	implemented	Server во всех командах политики при явном выборе DC
+ADFineGrainedPasswordPolicy	Credential	credential	implemented	PSCredential из Pillar через Credential; не включается в снимок
+ADObjectPermissionEntry	Ensure	ensure	implemented	test_ace: present по умолчанию, absent через RemoveAccessRuleSpecific
+ADObjectPermissionEntry	Path	path	implemented	test_ace: LiteralPath AD от RootDSE, проверка диска и обработка отсутствия объекта
+ADObjectPermissionEntry	IdentityReference	identity_reference	implemented	test_ace: разрешение NTAccount в SID или явный SID; сравнение по SID
+ADObjectPermissionEntry	ActiveDirectoryRights	active_directory_rights	partial	test_ace: точная замена маски с проверкой соседей; GenericAll DSC только явно
+ADObjectPermissionEntry	AccessControlType	access_control_type	implemented	test_ace: Is-TargetRule разделяет Allow и Deny одного SID
+ADObjectPermissionEntry	ObjectType	object_type	implemented	Resolve-TypeGuid: GUID, поиск в схеме, затем Extended-Rights; проверка области .NET
+ADObjectPermissionEntry	ActiveDirectorySecurityInheritance	active_directory_security_inheritance	implemented	test_ace: точный InheritanceType явной ACE, исключены унаследованные записи
+ADObjectPermissionEntry	InheritedObjectType	inherited_object_type	implemented	test_ace: GUID дочернего класса или имя схемы; запрещена потеря области при None
+ADKDSKey	EffectiveTime	effective_time	implemented	test_dsc_datetime: time_format=dsc, DateTime.Parse в культуре Windows; отказ при неоднозначности DST
+ADKDSKey	Ensure	ensure	implemented	test_kds_member_server: DC либо проверка SID Domain/Enterprise Admins; последняя запись защищена
+ADKDSKey	AllowUnsafeEffectiveTime	allow_unsafe_effective_time	implemented	test_kds: Add-KdsRootKey в прошлом только при явном true
+ADKDSKey	ForceRemove	force_remove	implemented	test_kds_time_and_last_key: повторная сверка инвентаря; последний ключ требует true
+ADKDSKey	DistinguishedName	distinguished_name	implemented	Get-ADRootDSE: DN из configurationNamingContext и GUID, только чтение
+ADKDSKey	CreationTime	creation_time	implemented	Get-KdsRootKey: время создания UTC в формате o, только чтение
+ADKDSKey	KeyId	key_id	implemented	Get-KdsRootKey: GUID без материала ключа, запрет повторов, только чтение

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saltext-ad"
+version = "0.1.0a2"
+description = "Active Directory resources for Salt on Windows"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.urls]
+Repository = "https://github.com/glebrodionov94/saltext-ad"
+Issues = "https://github.com/glebrodionov94/saltext-ad/issues"
+
+[project.entry-points."salt.loader"]
+ad = "saltext.ad"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"saltext.ad" = ["*.ps1", "resources/*.ps1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+builtins = ["__salt__", "__opts__"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "PyYAML>=6"]

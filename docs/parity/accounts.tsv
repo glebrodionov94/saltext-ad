@@ -1,0 +1,35 @@
+resource	property	target	status	evidence
+ADComputer	ComputerName	computer_name	implemented	Get-ADComputer по SAM либо явному DN/GUID/SID, создание только по SAM; test_computer_selectors_manager
+ADComputer	Location	location	implemented	New/Set-ADComputer: location, пустая строка очищает; test_offline_provision
+ADComputer	DnsHostName	dns_host_name	implemented	New/Set-ADComputer: атрибут dNSHostName, замена или очистка
+ADComputer	ServicePrincipalNames	service_principal_names	implemented	Get-ADComputer ServicePrincipalNames, запись servicePrincipalName без учёта порядка; test_restore_and_reconcile
+ADComputer	UserPrincipalName	user_principal_name	implemented	New/Set-ADComputer: userPrincipalName, замена или очистка
+ADComputer	DisplayName	display_name	implemented	New/Set-ADComputer: displayName, замена или очистка
+ADComputer	Path	path	implemented	New-ADComputer, Restore-ADObject и Move-ADObject по GUID; test_lifecycle
+ADComputer	Description	description	implemented	New/Set-ADComputer: description, включая Clear; test_managed_fields
+ADComputer	Manager	manager	implemented	Get-ADObject разрешает SAM, SID, GUID или DN в managedBy; test_computer_selectors_manager
+ADComputer	DomainController	domain_controller	implemented	Get-ADComputer и остальные вызовы с Server, передача DC в NetProvisionComputerAccount
+ADComputer	Credential	credential	implemented	PSCredential из Pillar для командлетов AD, не для автономной подготовки
+ADComputer	RequestFile	request_file	implemented	NetProvisionComputerAccount, закрытый локальный NTFS, без credential и восстановления одновременно; test_offline_provision
+ADComputer	Ensure	ensure	implemented	New/Remove-ADComputer, present по умолчанию, удаление по GUID; test_lifecycle
+ADComputer	RestoreFromRecycleBin	restore_from_recycle_bin	implemented	Restore-ADObject с проверкой GUID, без выбора среди нескольких кандидатов; test_restore_and_reconcile
+ADComputer	EnabledOnCreation	enabled_on_creation	implemented	Только для New-ADComputer, не при восстановлении или ODJ; test_lifecycle
+ADComputer	DistinguishedName	distinguished_name	implemented	Get-ADComputer: фактический DN только для чтения
+ADComputer	SID	sid	implemented	Get-ADComputer: строковое представление SID
+ADComputer	SamAccountName	sam_account_name	implemented	Get-ADComputer: SAM с конечным долларом
+ADComputer	Enabled	enabled	implemented	Get-ADComputer: Enabled только для чтения
+ADManagedServiceAccount	ServiceAccountName	service_account_name	implemented	Get-ADServiceAccount по экранированному SAM с добавлением доллара; test_lifecycle
+ADManagedServiceAccount	AccountType	account_type	implemented	New-ADServiceAccount Group или Standalone, смена только с подтверждённым GUID; test_msa_recreate_requires_matching_id
+ADManagedServiceAccount	Credential	credential	implemented	PSCredential из Pillar передаётся командлетам AD, включая разрешение участников
+ADManagedServiceAccount	CommonName	common_name	implemented	New-ADServiceAccount Name по умолчанию из ключа; Rename-ADObject по GUID; test_managed_fields
+ADManagedServiceAccount	Description	description	implemented	New/Set-ADServiceAccount: description, включая Clear; test_managed_fields
+ADManagedServiceAccount	DisplayName	display_name	implemented	New/Set-ADServiceAccount: displayName, замена или очистка
+ADManagedServiceAccount	DomainController	domain_controller	implemented	Get-ADServiceAccount, Get-ADDomain, Get-ADObject и запись с тем же Server
+ADManagedServiceAccount	Ensure	ensure	implemented	New/Remove-ADServiceAccount, present по умолчанию, удаление по GUID; test_lifecycle
+ADManagedServiceAccount	KerberosEncryptionType	kerberos_encryption_type	implemented	New/Set-ADServiceAccount: список флагов без порядка, None отдельно; test_managed_fields
+ADManagedServiceAccount	TrustedForDelegation	trusted_for_delegation	implemented	New/Set-ADServiceAccount: явный флаг, включая false; test_msa_principal_binding
+ADManagedServiceAccount	ManagedPasswordPrincipals	managed_password_principals	implemented	PrincipalsAllowedToRetrieveManagedPassword: замена получателей gMSA, пустой список отзывает доступ; test_managed_fields
+ADManagedServiceAccount	MembershipAttribute	membership_attribute	implemented	Get-ADObject: четыре формата, по умолчанию SamAccountName; test_msa_principal_binding
+ADManagedServiceAccount	Path	path	implemented	New-ADServiceAccount Path и Move-ADObject по GUID; test_lifecycle
+ADManagedServiceAccount	Enabled	enabled	implemented	Get-ADServiceAccount: Enabled, дополнительно запись; test_managed_fields
+ADManagedServiceAccount	DistinguishedName	distinguished_name	implemented	Get-ADServiceAccount: фактический DN только для чтения

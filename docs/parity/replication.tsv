@@ -1,0 +1,22 @@
+resource	property	target	status	evidence
+ADReplicationSite	Ensure	ensure	implemented	test_replication_lifecycle: создание и удаление по GUID, повтор без записи
+ADReplicationSite	Name	name	implemented	Get-ADReplicationSite: фильтр имени, проверка единственности
+ADReplicationSite	RenameDefaultFirstSiteName	rename_default_first_site_name	implemented	test_site_rename: Rename-ADObject только по флагу при отсутствии цели; test_site_read_rename_intent: эхо get
+ADReplicationSite	Description	description	implemented	test_site_read_rename_intent: Set-ADReplicationSite после сравнения, пустая строка очищает
+ADReplicationSiteLink	Name	name	implemented	Get-ADReplicationSiteLink: однозначный поиск по имени, не по DN/GUID
+ADReplicationSiteLink	Cost	cost	implemented	test_link_delta: изменение Cost, проверка 1–32767
+ADReplicationSiteLink	Description	description	implemented	test_link_one_site_opt_in_and_clear: очистка через Clear, непустое описание через Description
+ADReplicationSiteLink	ReplicationFrequencyInMinutes	replication_frequency_in_minutes	implemented	test_link_one_site_opt_in_and_clear: запись 20 минут через ReplicationFrequencyInMinutes, диапазон 15–10080
+ADReplicationSiteLink	SitesIncluded	sites_included	implemented	test_link_delta: добавление только недостающих DN; для одного итогового сайта нужен allow_single_site
+ADReplicationSiteLink	SitesExcluded	sites_excluded	implemented	test_link_filtered_exclusions: get возвращает отсутствующие из запроса; test_link_delta: Remove только имеющихся
+ADReplicationSiteLink	Ensure	ensure	implemented	test_replication_lifecycle: New и Remove по плану, повтор без изменений
+ADReplicationSiteLink	OptionChangeNotification	option_change_notification	implemented	test_replication_lifecycle: OtherAttributes бит 1; test_link_one_site_opt_in_and_clear: сброс последнего бита
+ADReplicationSiteLink	OptionTwoWaySync	option_two_way_sync	implemented	test_link_delta: сброс бита 2 с сохранением пропущенных флагов по логике Set DSC
+ADReplicationSiteLink	OptionDisableCompression	option_disable_compression	implemented	test_link_delta: установка бита 4 через Replace, сохранение неизвестного бита 8
+ADReplicationSubnet	Ensure	ensure	implemented	test_replication_lifecycle: New и Remove, удаление только по ключу
+ADReplicationSubnet	Name	name	implemented	Get-ADReplicationSubnet: поиск по имени сети, проверка CIDR IPv4/IPv6
+ADReplicationSubnet	Site	site	implemented	test_subnet_assignment: Site обязателен для present, разрешение DN и установка привязки
+ADReplicationSubnet	Location	location	implemented	test_subnet_assignment: Clear по пустой строке; для сброса как по умолчанию DSC нужно явное значение
+ADReplicationSubnet	Description	description	implemented	Set-ADReplicationSubnet: Description или Clear; test_subnet_assignment: пропуск сохраняет текст
+ADDomainControllerProperties	IsSingleInstance	is_single_instance	implemented	test_freshness: только Yes, один локальный DfsrMachineConfig, без удаления
+ADDomainControllerProperties	ContentFreshness	content_freshness	implemented	test_freshness_uint32_and_invalid_snapshot и test_freshness: MaxOfflineTimeInDays UInt32 через CIM, включая 0, пропуск без записи

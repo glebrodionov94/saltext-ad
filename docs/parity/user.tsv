@@ -1,0 +1,67 @@
+resource	property	target	status	evidence
+ADUser	DomainName	domain_name	implemented	Get-ADUser: домен задаёт сервер или сверяется с DNSRoot указанного DC
+ADUser	UserName	user_name	implemented	Get-ADUser: точное совпадение SAM через LDAP; запись по GUID
+ADUser	Password	password	partial	New-ADUser принимает секрет из Pillar; Set-ADAccountPassword только по версии, без проверки равенства пароля
+ADUser	Ensure	ensure	implemented	Get/New/Remove-ADUser: отсутствие возвращает null; удаление по GUID
+ADUser	CommonName	common_name	implemented	Get-ADUser cn; New-ADUser -Name отдельно от SAM; Rename-ADObject по GUID
+ADUser	UserPrincipalName	user_principal_name	implemented	Get-ADUser UserPrincipalName; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	DisplayName	display_name	implemented	Get-ADUser DisplayName; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Path	path	implemented	Родитель из DN; New-ADUser -Path, перенос Move-ADObject по GUID
+ADUser	GivenName	given_name	implemented	Get-ADUser GivenName; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Initials	initials	implemented	Get-ADUser Initials; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Surname	surname	implemented	Get-ADUser sn; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Description	description	implemented	Get-ADUser Description; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	StreetAddress	street_address	implemented	Get-ADUser StreetAddress; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	POBox	po_box	implemented	Get-ADUser PostOfficeBox; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	City	city	implemented	Get-ADUser l; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	State	state	implemented	Get-ADUser st; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	PostalCode	postal_code	implemented	Get-ADUser PostalCode; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Country	country	implemented	Get-ADUser c; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Department	department	implemented	Get-ADUser Department; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Division	division	implemented	Get-ADUser Division; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Company	company	implemented	Get-ADUser Company; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Office	office	implemented	Get-ADUser physicalDeliveryOfficeName; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	JobTitle	job_title	implemented	Get-ADUser title; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	EmailAddress	email_address	implemented	Get-ADUser mail; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	EmployeeID	employee_id	implemented	Get-ADUser EmployeeID; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	EmployeeNumber	employee_number	implemented	Get-ADUser EmployeeNumber; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	HomeDirectory	home_directory	implemented	Get-ADUser HomeDirectory; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	HomeDrive	home_drive	implemented	Get-ADUser HomeDrive; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	HomePage	home_page	implemented	Get-ADUser wWWHomePage; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	ProfilePath	profile_path	implemented	Get-ADUser ProfilePath; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	LogonScript	logon_script	implemented	Get-ADUser scriptPath; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Notes	notes	implemented	Get-ADUser info; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	OfficePhone	office_phone	implemented	Get-ADUser telephoneNumber; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	MobilePhone	mobile_phone	implemented	Get-ADUser mobile; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Fax	fax	implemented	Get-ADUser facsimileTelephoneNumber; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	HomePhone	home_phone	implemented	Get-ADUser HomePhone; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Pager	pager	implemented	Get-ADUser Pager; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	IPPhone	ip_phone	implemented	Get-ADUser IPPhone; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Manager	manager	implemented	Get-ADUser Manager; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	LogonWorkstations	logon_workstations	implemented	Get-ADUser userWorkStations; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Organization	organization	implemented	Get-ADUser o; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	OtherName	other_name	implemented	Get-ADUser middleName; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	Enabled	enabled	partial	New/Set-ADUser -Enabled; без указания создание включено только с паролем, существующих не включаем автоматически
+ADUser	CannotChangePassword	cannot_change_password	implemented	Get-ADUser; флаг New/Set-ADUser -CannotChangePassword
+ADUser	ChangePasswordAtLogon	change_password_at_logon	implemented	New-ADUser только при создании; Get-ADUser читает pwdLastSet=0; Set не меняет
+ADUser	PasswordNeverExpires	password_never_expires	implemented	Get-ADUser; флаг New/Set-ADUser -PasswordNeverExpires
+ADUser	DomainController	domain_controller	implemented	Get-ADDomain проверяет DNSRoot; -Server для чтения и записи
+ADUser	Credential	credential	implemented	PSCredential из Pillar через -Credential во всех вызовах AD
+ADUser	PasswordAuthentication	password_authentication	partial	Set-ADAccountPassword: Default либо -AuthType Negotiate для сброса, нет входа от имени пользователя как в DSC
+ADUser	PasswordNeverResets	password_never_resets	partial	test_guarded_reset: по умолчанию true; false только с GUID, DC и версией pwdLastSet, не по сравнению пароля
+ADUser	TrustedForDelegation	trusted_for_delegation	implemented	Get-ADUser; флаг New/Set-ADUser -TrustedForDelegation
+ADUser	RestoreFromRecycleBin	restore_from_recycle_bin	implemented	test_restore_and_reconcile: последний удалённый пользователь по SAM, Restore-ADObject по GUID, проверка и обновление
+ADUser	ServicePrincipalNames	service_principal_names	implemented	Get-ADUser ServicePrincipalName; New/Set-ADUser набор без регистра, [] очищает
+ADUser	ProxyAddresses	proxy_addresses	implemented	Get-ADUser ProxyAddresses; New/Set-ADUser набор с регистром SMTP, [] очищает
+ADUser	AccountNotDelegated	account_not_delegated	implemented	Get-ADUser; флаг New/Set-ADUser -AccountNotDelegated
+ADUser	AllowReversiblePasswordEncryption	allow_reversible_password_encryption	implemented	Get-ADUser; флаг New/Set-ADUser -AllowReversiblePasswordEncryption
+ADUser	CompoundIdentitySupported	compound_identity_supported	implemented	Get-ADUser; флаг New/Set-ADUser -CompoundIdentitySupported
+ADUser	PasswordNotRequired	password_not_required	implemented	Get-ADUser; флаг New/Set-ADUser -PasswordNotRequired
+ADUser	SmartcardLogonRequired	smartcard_logon_required	implemented	Get-ADUser; флаг New/Set-ADUser -SmartcardLogonRequired
+ADUser	ThumbnailPhoto	thumbnail_photo	implemented	test_thumbnail: Base64 или локальный JPG, чтение Base64, очистка пустой строкой, сравнение SHA-256
+ADUser	AdminDescription	admin_description	implemented	Get-ADUser adminDescription; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	PhoneticDisplayName	phonetic_display_name	implemented	Get-ADUser msDS-PhoneticDisplayName; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	PreferredLanguage	preferred_language	implemented	Get-ADUser preferredLanguage; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	SimpleDisplayName	simple_display_name	implemented	Get-ADUser displayNamePrintable; New-ADUser OtherAttributes, Set-ADUser замена или очистка
+ADUser	DistinguishedName	distinguished_name	implemented	Get-ADUser DistinguishedName: только чтение полного DN
+ADUser	ThumbnailPhotoHash	thumbnail_photo_md5	implemented	test_thumbnail: MD5 в верхнем регистре как в DSC на get; thumbnail_photo_hash оставлен SHA-256

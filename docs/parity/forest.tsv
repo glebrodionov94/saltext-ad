@@ -1,0 +1,25 @@
+resource	property	target	status	evidence
+ADForestProperties	Credential	credential	implemented	Get-ADForest и Set-ADObject используют ссылку Pillar через Credential; секреты не возвращаются
+ADForestProperties	ForestName	forest_name	implemented	Get-ADForest проверяет имя и раздел конфигурации; test_properties_partition_and_replace
+ADForestProperties	ServicePrincipalNameSuffix	service_principal_name_suffix	implemented	Set-ADForest SPNSuffixes.Replace или очистка через $null для []; test_properties_partition_and_replace
+ADForestProperties	ServicePrincipalNameSuffixToAdd	service_principal_name_suffix_to_add	implemented	Set-ADForest SPNSuffixes.Add только для отсутствующих значений без учёта регистра
+ADForestProperties	ServicePrincipalNameSuffixToRemove	service_principal_name_suffix_to_remove	implemented	Set-ADForest SPNSuffixes.Remove только для имеющихся; конфликт с добавлением запрещён
+ADForestProperties	TombStoneLifetime	tombstone_lifetime	partial	Get/Set-ADObject: сохранённые дни, только 2…2147483647; нет преобразования пустой строки в 0 как в тесте DSC
+ADForestProperties	UserPrincipalNameSuffix	user_principal_name_suffix	implemented	Set-ADForest UPNSuffixes.Replace или очистка через $null; test_properties_partition_and_replace
+ADForestProperties	UserPrincipalNameSuffixToAdd	user_principal_name_suffix_to_add	implemented	Set-ADForest UPNSuffixes.Add сохраняет остальные значения; test_properties
+ADForestProperties	UserPrincipalNameSuffixToRemove	user_principal_name_suffix_to_remove	implemented	Set-ADForest UPNSuffixes.Remove исключает отсутствующие значения; test_properties
+ADOptionalFeature	ForestFQDN	forest_fqdn	implemented	Get-ADForest сверяет RootDomain, для Enable-ADOptionalFeature используется корень
+ADOptionalFeature	FeatureName	feature_name	implemented	Get-ADOptionalFeature и Enable-ADOptionalFeature по Identity на DomainNamingMaster; только с allow_enable при изменении
+ADOptionalFeature	EnterpriseAdministratorCredential	enterprise_administrator_credential	implemented	Credential из Pillar обязателен для чтения и включения; test_optional_feature
+ADOptionalFeature	Enabled	enabled	implemented	Get-ADOptionalFeature: EnabledScopes.Count > 0, только чтение; test_feature_missing_requirements
+ADDomainFunctionalLevel	DomainIdentity	domain_identity	implemented	Get-ADDomain и Set-ADDomainMode с одним Identity; test_levels
+ADDomainFunctionalLevel	DomainMode	domain_mode	implemented	test_explicit_level_rollback: повышение с allow_raise, понижение с проверкой lower_from; решение о допустимости у AD
+ADForestFunctionalLevel	ForestIdentity	forest_identity	implemented	Get-ADForest и Set-ADForestMode с одним Identity; test_levels
+ADForestFunctionalLevel	ForestMode	forest_mode	implemented	test_explicit_level_rollback: повышение с allow_raise, понижение с проверкой lower_from; решение о допустимости у AD
+ADDomainTrust	Ensure	ensure	implemented	По умолчанию present; Create/DeleteTrustRelationship, absent требует совпадения типа; test_trust_lifecycle
+ADDomainTrust	TargetCredential	target_credential	implemented	Get-ADTrust проверяет вторую сторону с Credential из Pillar, DirectoryContext цели для записи; test_trust_peer_readback
+ADDomainTrust	TargetDomainName	target_domain_name	implemented	Get-ADDomain сверяет DNSRoot цели, Get-ADTrust проверяет обратную связь; test_trust_peer_readback
+ADDomainTrust	TrustType	trust_type	implemented	Get-ADTrust ForestTransitive → Forest или External, контексты Forest или Domain; смена через пересоздание, test_trust_lifecycle
+ADDomainTrust	TrustDirection	trust_direction	implemented	UpdateTrustRelationship меняет направление; Get-ADTrust проверяет зеркальность, при absent направление игнорируется; test_trust_peer_readback
+ADDomainTrust	SourceDomainName	source_domain_name	implemented	Get-ADDomain сверяет DNSRoot источника, Get-ADTrust проверяет Source; test_trust_wrong_source
+ADDomainTrust	AllowTrustRecreation	allow_trust_recreation	implemented	По умолчанию false, Delete перед Create только при явном разрешении смены типа; test_trust_lifecycle

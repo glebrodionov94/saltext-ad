@@ -1,0 +1,1438 @@
+{
+  "revision": "aefea1eb339e7a33d93488a7609f3a33a31974fd",
+  "resources": {
+    "ADComputer": {
+      "ComputerName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "Location": {
+        "line": 5,
+        "role": "Write",
+        "type": "String"
+      },
+      "DnsHostName": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "ServicePrincipalNames": {
+        "line": 7,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "UserPrincipalName": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "DisplayName": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "Path": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "Description": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "Manager": {
+        "line": 12,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainController": {
+        "line": 13,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 14,
+        "role": "Write",
+        "type": "String"
+      },
+      "RequestFile": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      },
+      "Ensure": {
+        "line": 16,
+        "role": "Write",
+        "type": "String"
+      },
+      "RestoreFromRecycleBin": {
+        "line": 17,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "EnabledOnCreation": {
+        "line": 18,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DistinguishedName": {
+        "line": 19,
+        "role": "Read",
+        "type": "String"
+      },
+      "SID": {
+        "line": 20,
+        "role": "Read",
+        "type": "String"
+      },
+      "SamAccountName": {
+        "line": 21,
+        "role": "Read",
+        "type": "String"
+      },
+      "Enabled": {
+        "line": 22,
+        "role": "Read",
+        "type": "Boolean"
+      }
+    },
+    "ADDomain": {
+      "DomainName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 5,
+        "role": "Required",
+        "type": "String"
+      },
+      "SafeModeAdministratorPassword": {
+        "line": 6,
+        "role": "Required",
+        "type": "String"
+      },
+      "ParentDomainName": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainNetBiosName": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "DnsDelegationCredential": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainType": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "DatabasePath": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "LogPath": {
+        "line": 12,
+        "role": "Write",
+        "type": "String"
+      },
+      "SysvolPath": {
+        "line": 13,
+        "role": "Write",
+        "type": "String"
+      },
+      "ForestMode": {
+        "line": 14,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainMode": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      },
+      "SuppressReboot": {
+        "line": 16,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DomainExist": {
+        "line": 17,
+        "role": "Read",
+        "type": "Boolean"
+      },
+      "DnsRoot": {
+        "line": 18,
+        "role": "Read",
+        "type": "String"
+      },
+      "Forest": {
+        "line": 19,
+        "role": "Read",
+        "type": "String"
+      }
+    },
+    "ADDomainController": {
+      "DomainName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 5,
+        "role": "Required",
+        "type": "String"
+      },
+      "SafemodeAdministratorPassword": {
+        "line": 6,
+        "role": "Required",
+        "type": "String"
+      },
+      "DatabasePath": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "LogPath": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "SysvolPath": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "SiteName": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "InstallationMediaPath": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "IsGlobalCatalog": {
+        "line": 12,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "Ensure": {
+        "line": 13,
+        "role": "Read",
+        "type": "String"
+      },
+      "ReadOnlyReplica": {
+        "line": 14,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DelegatedAdministratorAccountName": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      },
+      "AllowPasswordReplicationAccountName": {
+        "line": 16,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "DenyPasswordReplicationAccountName": {
+        "line": 17,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "FlexibleSingleMasterOperationRole": {
+        "line": 18,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "InstallDns": {
+        "line": 19,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "UseExistingAccount": {
+        "line": 20,
+        "role": "Write",
+        "type": "Boolean"
+      }
+    },
+    "ADDomainControllerProperties": {
+      "IsSingleInstance": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "ContentFreshness": {
+        "line": 5,
+        "role": "Write",
+        "type": "UInt32"
+      }
+    },
+    "ADDomainDefaultPasswordPolicy": {
+      "DomainName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "ComplexityEnabled": {
+        "line": 5,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "LockoutDuration": {
+        "line": 6,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "LockoutObservationWindow": {
+        "line": 7,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "LockoutThreshold": {
+        "line": 8,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "MinPasswordAge": {
+        "line": 9,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "MaxPasswordAge": {
+        "line": 10,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "MinPasswordLength": {
+        "line": 11,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "PasswordHistoryCount": {
+        "line": 12,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "ReversibleEncryptionEnabled": {
+        "line": 13,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DomainController": {
+        "line": 14,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      }
+    },
+    "ADDomainFunctionalLevel": {
+      "DomainIdentity": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "DomainMode": {
+        "line": 5,
+        "role": "Required",
+        "type": "String"
+      }
+    },
+    "ADDomainTrust": {
+      "Ensure": {
+        "line": 4,
+        "role": "Write",
+        "type": "String"
+      },
+      "TargetCredential": {
+        "line": 5,
+        "role": "Required",
+        "type": "String"
+      },
+      "TargetDomainName": {
+        "line": 6,
+        "role": "Key",
+        "type": "String"
+      },
+      "TrustType": {
+        "line": 7,
+        "role": "Required",
+        "type": "String"
+      },
+      "TrustDirection": {
+        "line": 8,
+        "role": "Required",
+        "type": "String"
+      },
+      "SourceDomainName": {
+        "line": 9,
+        "role": "Key",
+        "type": "String"
+      },
+      "AllowTrustRecreation": {
+        "line": 10,
+        "role": "Write",
+        "type": "Boolean"
+      }
+    },
+    "ADFineGrainedPasswordPolicy": {
+      "Name": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "Precedence": {
+        "line": 5,
+        "role": "Required",
+        "type": "UInt32"
+      },
+      "DisplayName": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "Description": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "Subjects": {
+        "line": 8,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "Ensure": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "ComplexityEnabled": {
+        "line": 10,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "LockoutDuration": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "LockoutObservationWindow": {
+        "line": 12,
+        "role": "Write",
+        "type": "String"
+      },
+      "LockoutThreshold": {
+        "line": 13,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "MinPasswordAge": {
+        "line": 14,
+        "role": "Write",
+        "type": "String"
+      },
+      "MaxPasswordAge": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      },
+      "MinPasswordLength": {
+        "line": 16,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "PasswordHistoryCount": {
+        "line": 17,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "ReversibleEncryptionEnabled": {
+        "line": 18,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "ProtectedFromAccidentalDeletion": {
+        "line": 19,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DomainController": {
+        "line": 20,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 21,
+        "role": "Write",
+        "type": "String"
+      }
+    },
+    "ADForestFunctionalLevel": {
+      "ForestIdentity": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "ForestMode": {
+        "line": 5,
+        "role": "Required",
+        "type": "String"
+      }
+    },
+    "ADForestProperties": {
+      "Credential": {
+        "line": 4,
+        "role": "Write",
+        "type": "String"
+      },
+      "ForestName": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "ServicePrincipalNameSuffix": {
+        "line": 6,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "ServicePrincipalNameSuffixToAdd": {
+        "line": 7,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "ServicePrincipalNameSuffixToRemove": {
+        "line": 8,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "TombStoneLifetime": {
+        "line": 9,
+        "role": "Write",
+        "type": "Sint32"
+      },
+      "UserPrincipalNameSuffix": {
+        "line": 10,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "UserPrincipalNameSuffixToAdd": {
+        "line": 11,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "UserPrincipalNameSuffixToRemove": {
+        "line": 12,
+        "role": "Write",
+        "type": "String[]"
+      }
+    },
+    "ADGroup": {
+      "GroupName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "CommonName": {
+        "line": 5,
+        "role": "Write",
+        "type": "String"
+      },
+      "GroupScope": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "Category": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "Path": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "Ensure": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "Description": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "DisplayName": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 12,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainController": {
+        "line": 13,
+        "role": "Write",
+        "type": "String"
+      },
+      "Members": {
+        "line": 14,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "MembersToInclude": {
+        "line": 15,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "MembersToExclude": {
+        "line": 16,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "MembershipAttribute": {
+        "line": 17,
+        "role": "Write",
+        "type": "String"
+      },
+      "ManagedBy": {
+        "line": 18,
+        "role": "Write",
+        "type": "String"
+      },
+      "Notes": {
+        "line": 19,
+        "role": "Write",
+        "type": "String"
+      },
+      "AdminDescription": {
+        "line": 20,
+        "role": "Write",
+        "type": "String"
+      },
+      "RestoreFromRecycleBin": {
+        "line": 21,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DistinguishedName": {
+        "line": 22,
+        "role": "Read",
+        "type": "String"
+      }
+    },
+    "ADKDSKey": {
+      "EffectiveTime": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "Ensure": {
+        "line": 5,
+        "role": "Write",
+        "type": "String"
+      },
+      "AllowUnsafeEffectiveTime": {
+        "line": 6,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "ForceRemove": {
+        "line": 7,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DistinguishedName": {
+        "line": 8,
+        "role": "Read",
+        "type": "String"
+      },
+      "CreationTime": {
+        "line": 9,
+        "role": "Read",
+        "type": "DateTime"
+      },
+      "KeyId": {
+        "line": 10,
+        "role": "Read",
+        "type": "String"
+      }
+    },
+    "ADManagedServiceAccount": {
+      "ServiceAccountName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "AccountType": {
+        "line": 5,
+        "role": "Required",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "CommonName": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "Description": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "DisplayName": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainController": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "Ensure": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "KerberosEncryptionType": {
+        "line": 12,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "TrustedForDelegation": {
+        "line": 13,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "ManagedPasswordPrincipals": {
+        "line": 14,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "MembershipAttribute": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      },
+      "Path": {
+        "line": 16,
+        "role": "Write",
+        "type": "String"
+      },
+      "Enabled": {
+        "line": 17,
+        "role": "Read",
+        "type": "Boolean"
+      },
+      "DistinguishedName": {
+        "line": 18,
+        "role": "Read",
+        "type": "String"
+      }
+    },
+    "ADObjectEnabledState": {
+      "Identity": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "ObjectClass": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Enabled": {
+        "line": 6,
+        "role": "Required",
+        "type": "Boolean"
+      },
+      "DomainController": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      }
+    },
+    "ADObjectPermissionEntry": {
+      "Ensure": {
+        "line": 4,
+        "role": "Write",
+        "type": "String"
+      },
+      "Path": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "IdentityReference": {
+        "line": 6,
+        "role": "Key",
+        "type": "String"
+      },
+      "ActiveDirectoryRights": {
+        "line": 7,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "AccessControlType": {
+        "line": 8,
+        "role": "Key",
+        "type": "String"
+      },
+      "ObjectType": {
+        "line": 9,
+        "role": "Key",
+        "type": "String"
+      },
+      "ActiveDirectorySecurityInheritance": {
+        "line": 10,
+        "role": "Key",
+        "type": "String"
+      },
+      "InheritedObjectType": {
+        "line": 11,
+        "role": "Key",
+        "type": "String"
+      }
+    },
+    "ADOptionalFeature": {
+      "ForestFQDN": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "FeatureName": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "EnterpriseAdministratorCredential": {
+        "line": 6,
+        "role": "Required",
+        "type": "String"
+      },
+      "Enabled": {
+        "line": 7,
+        "role": "Read",
+        "type": "Boolean"
+      }
+    },
+    "ADOrganizationalUnit": {
+      "Name": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "Path": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Ensure": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "DomainController": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "ProtectedFromAccidentalDeletion": {
+        "line": 9,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "Description": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "RestoreFromRecycleBin": {
+        "line": 11,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DistinguishedName": {
+        "line": 12,
+        "role": "Read",
+        "type": "String"
+      }
+    },
+    "ADReadOnlyDomainControllerAccount": {
+      "DomainControllerAccountName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "DomainName": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 6,
+        "role": "Required",
+        "type": "String"
+      },
+      "SiteName": {
+        "line": 7,
+        "role": "Required",
+        "type": "String"
+      },
+      "IsGlobalCatalog": {
+        "line": 8,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "Ensure": {
+        "line": 9,
+        "role": "Read",
+        "type": "String"
+      },
+      "DelegatedAdministratorAccountName": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "AllowPasswordReplicationAccountName": {
+        "line": 11,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "DenyPasswordReplicationAccountName": {
+        "line": 12,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "InstallDns": {
+        "line": 13,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "Enabled": {
+        "line": 14,
+        "role": "Read",
+        "type": "Boolean"
+      }
+    },
+    "ADReplicationSite": {
+      "Ensure": {
+        "line": 4,
+        "role": "Write",
+        "type": "String"
+      },
+      "Name": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "RenameDefaultFirstSiteName": {
+        "line": 6,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "Description": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      }
+    },
+    "ADReplicationSiteLink": {
+      "Name": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Cost": {
+        "line": 6,
+        "role": "Write",
+        "type": "SInt32"
+      },
+      "Description": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "ReplicationFrequencyInMinutes": {
+        "line": 8,
+        "role": "Write",
+        "type": "Sint32"
+      },
+      "SitesIncluded": {
+        "line": 9,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "SitesExcluded": {
+        "line": 10,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "Ensure": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "OptionChangeNotification": {
+        "line": 12,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "OptionTwoWaySync": {
+        "line": 13,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "OptionDisableCompression": {
+        "line": 14,
+        "role": "Write",
+        "type": "Boolean"
+      }
+    },
+    "ADReplicationSubnet": {
+      "Ensure": {
+        "line": 4,
+        "role": "Write",
+        "type": "String"
+      },
+      "Name": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Site": {
+        "line": 6,
+        "role": "Required",
+        "type": "String"
+      },
+      "Location": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "Description": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      }
+    },
+    "ADServicePrincipalName": {
+      "Ensure": {
+        "line": 4,
+        "role": "Write",
+        "type": "String"
+      },
+      "ServicePrincipalName": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Account": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      }
+    },
+    "ADUser": {
+      "DomainName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "UserName": {
+        "line": 5,
+        "role": "Key",
+        "type": "String"
+      },
+      "Password": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "Ensure": {
+        "line": 7,
+        "role": "Write",
+        "type": "String"
+      },
+      "CommonName": {
+        "line": 8,
+        "role": "Write",
+        "type": "String"
+      },
+      "UserPrincipalName": {
+        "line": 9,
+        "role": "Write",
+        "type": "String"
+      },
+      "DisplayName": {
+        "line": 10,
+        "role": "Write",
+        "type": "String"
+      },
+      "Path": {
+        "line": 11,
+        "role": "Write",
+        "type": "String"
+      },
+      "GivenName": {
+        "line": 12,
+        "role": "Write",
+        "type": "String"
+      },
+      "Initials": {
+        "line": 13,
+        "role": "Write",
+        "type": "String"
+      },
+      "Surname": {
+        "line": 14,
+        "role": "Write",
+        "type": "String"
+      },
+      "Description": {
+        "line": 15,
+        "role": "Write",
+        "type": "String"
+      },
+      "StreetAddress": {
+        "line": 16,
+        "role": "Write",
+        "type": "String"
+      },
+      "POBox": {
+        "line": 17,
+        "role": "Write",
+        "type": "String"
+      },
+      "City": {
+        "line": 18,
+        "role": "Write",
+        "type": "String"
+      },
+      "State": {
+        "line": 19,
+        "role": "Write",
+        "type": "String"
+      },
+      "PostalCode": {
+        "line": 20,
+        "role": "Write",
+        "type": "String"
+      },
+      "Country": {
+        "line": 21,
+        "role": "Write",
+        "type": "String"
+      },
+      "Department": {
+        "line": 22,
+        "role": "Write",
+        "type": "String"
+      },
+      "Division": {
+        "line": 23,
+        "role": "Write",
+        "type": "String"
+      },
+      "Company": {
+        "line": 24,
+        "role": "Write",
+        "type": "String"
+      },
+      "Office": {
+        "line": 25,
+        "role": "Write",
+        "type": "String"
+      },
+      "JobTitle": {
+        "line": 26,
+        "role": "Write",
+        "type": "String"
+      },
+      "EmailAddress": {
+        "line": 27,
+        "role": "Write",
+        "type": "String"
+      },
+      "EmployeeID": {
+        "line": 28,
+        "role": "Write",
+        "type": "String"
+      },
+      "EmployeeNumber": {
+        "line": 29,
+        "role": "Write",
+        "type": "String"
+      },
+      "HomeDirectory": {
+        "line": 30,
+        "role": "Write",
+        "type": "String"
+      },
+      "HomeDrive": {
+        "line": 31,
+        "role": "Write",
+        "type": "String"
+      },
+      "HomePage": {
+        "line": 32,
+        "role": "Write",
+        "type": "String"
+      },
+      "ProfilePath": {
+        "line": 33,
+        "role": "Write",
+        "type": "String"
+      },
+      "LogonScript": {
+        "line": 34,
+        "role": "Write",
+        "type": "String"
+      },
+      "Notes": {
+        "line": 35,
+        "role": "Write",
+        "type": "String"
+      },
+      "OfficePhone": {
+        "line": 36,
+        "role": "Write",
+        "type": "String"
+      },
+      "MobilePhone": {
+        "line": 37,
+        "role": "Write",
+        "type": "String"
+      },
+      "Fax": {
+        "line": 38,
+        "role": "Write",
+        "type": "String"
+      },
+      "HomePhone": {
+        "line": 39,
+        "role": "Write",
+        "type": "String"
+      },
+      "Pager": {
+        "line": 40,
+        "role": "Write",
+        "type": "String"
+      },
+      "IPPhone": {
+        "line": 41,
+        "role": "Write",
+        "type": "String"
+      },
+      "Manager": {
+        "line": 42,
+        "role": "Write",
+        "type": "String"
+      },
+      "LogonWorkstations": {
+        "line": 43,
+        "role": "Write",
+        "type": "String"
+      },
+      "Organization": {
+        "line": 44,
+        "role": "Write",
+        "type": "String"
+      },
+      "OtherName": {
+        "line": 45,
+        "role": "Write",
+        "type": "String"
+      },
+      "Enabled": {
+        "line": 46,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "CannotChangePassword": {
+        "line": 47,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "ChangePasswordAtLogon": {
+        "line": 48,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "PasswordNeverExpires": {
+        "line": 49,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "DomainController": {
+        "line": 50,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 51,
+        "role": "Write",
+        "type": "String"
+      },
+      "PasswordAuthentication": {
+        "line": 52,
+        "role": "Write",
+        "type": "String"
+      },
+      "PasswordNeverResets": {
+        "line": 53,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "TrustedForDelegation": {
+        "line": 54,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "RestoreFromRecycleBin": {
+        "line": 55,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "ServicePrincipalNames": {
+        "line": 56,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "ProxyAddresses": {
+        "line": 57,
+        "role": "Write",
+        "type": "String[]"
+      },
+      "AccountNotDelegated": {
+        "line": 58,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "AllowReversiblePasswordEncryption": {
+        "line": 59,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "CompoundIdentitySupported": {
+        "line": 60,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "PasswordNotRequired": {
+        "line": 61,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "SmartcardLogonRequired": {
+        "line": 62,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "ThumbnailPhoto": {
+        "line": 63,
+        "role": "Write",
+        "type": "String"
+      },
+      "AdminDescription": {
+        "line": 64,
+        "role": "Write",
+        "type": "String"
+      },
+      "PhoneticDisplayName": {
+        "line": 65,
+        "role": "Write",
+        "type": "String"
+      },
+      "PreferredLanguage": {
+        "line": 66,
+        "role": "Write",
+        "type": "String"
+      },
+      "SimpleDisplayName": {
+        "line": 67,
+        "role": "Write",
+        "type": "String"
+      },
+      "DistinguishedName": {
+        "line": 68,
+        "role": "Read",
+        "type": "String"
+      },
+      "ThumbnailPhotoHash": {
+        "line": 69,
+        "role": "Read",
+        "type": "String"
+      }
+    },
+    "WaitForADDomain": {
+      "DomainName": {
+        "line": 4,
+        "role": "Key",
+        "type": "String"
+      },
+      "SiteName": {
+        "line": 5,
+        "role": "Write",
+        "type": "String"
+      },
+      "Credential": {
+        "line": 6,
+        "role": "Write",
+        "type": "String"
+      },
+      "WaitTimeout": {
+        "line": 7,
+        "role": "Write",
+        "type": "UInt64"
+      },
+      "RestartCount": {
+        "line": 8,
+        "role": "Write",
+        "type": "UInt32"
+      },
+      "WaitForValidCredentials": {
+        "line": 9,
+        "role": "Write",
+        "type": "Boolean"
+      },
+      "IsAvailable": {
+        "line": 10,
+        "role": "Read",
+        "type": "Boolean"
+      }
+    }
+  }
+}
